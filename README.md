@@ -4,6 +4,23 @@ An Altium Designer hardware project for a wearable, single-channel electrocardio
 
 ## Hardware overview
 
+```mermaid
+flowchart TB
+    subgraph Signal["ECG signal path"]
+        direction LR
+        Electrodes["ECG electrodes"] --> AFE["AD8233<br/>Amplification and filtering"]
+        AFE -->|Analog ECG| ADC["ADS1220<br/>24-bit ADC"]
+        ADC -->|SPI| MCU["ESP32-H2<br/>Microcontroller"]
+    end
+
+    subgraph Power["Power supply"]
+        direction LR
+        Input["Power input"] --> BuckBoost["TPS63070<br/>Buck-boost converter"]
+        BuckBoost -->|3.9 V| Analog["3.3 V analog rail<br/>3V3A"]
+        BuckBoost -->|3.9 V| Digital["3.3 V digital rail<br/>3V3D"]
+    end
+```
+
 ```text
 ECG electrodes → AD8233 analog front end → ADS1220 ADC → SPI → ESP32-H2
 ```
